@@ -1,12 +1,18 @@
 #include <iostream>
 #include<cmath>
 
+namespace first {
+	int x = 1;
+}
+namespace second {
+	int x = 2;
+}
+
 int main() {
-	double x = 10.0;
-	double y = std::sin(x);
+	
+	int x = 0;
 
-	std::cout << y << '\n';
-
+	std::cout << first::x;
 	return 0;
 
 }
