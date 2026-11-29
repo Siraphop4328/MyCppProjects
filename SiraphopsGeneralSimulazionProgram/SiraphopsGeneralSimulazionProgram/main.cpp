@@ -1,18 +1,21 @@
-#include <iostream>
-#include<cmath>
+#include <SFML/Graphics.hpp>
 
-namespace first {
-	int x = 1;
-}
-namespace second {
-	int x = 2;
-}
+int main()
+{
+    sf::RenderWindow window(sf::VideoMode({ 800, 800 }), "SFML works!");
+    sf::CircleShape shape(100.f);
+    shape.setFillColor(sf::Color::Green);
 
-int main() {
-	
-	int x = 0;
+    while (window.isOpen())
+    {
+        while (const std::optional event = window.pollEvent())
+        {
+            if (event->is<sf::Event::Closed>())
+                window.close();
+        }
 
-	std::cout << first::x;
-	return 0;
-
+        window.clear();
+        window.draw(shape);
+        window.display();
+    }
 }
